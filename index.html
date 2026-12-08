@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Malandrino · Portfolio</title>
+<meta name="claude:search" content="Portfolio personale a pagina singola di uno sviluppatore XR e technical artist. Presenta progetti di realtà virtuale, Unreal Engine, interaction design, UX e animazione con video e schede progetto. Tema scuro con accenti turchese e viola.">
+<meta name="description" content="Portfolio di Gabriel Malandrino: sviluppo XR, technical art in Unreal Engine, interaction design e animazione 3D.">
+<style>
+:root{
+  --bg:#0b0d14; --bg2:#121522; --card:#161a29; --line:#262b40;
+  --text:#e8eaf2; --muted:#9aa1b8; --accent:#5ee0d0; --accent2:#a78bfa;
+  --radius:14px; --max:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(11,13,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+nav .logo{font-weight:700;letter-spacing:.02em;color:var(--text)}
+nav ul{display:flex;gap:22px;list-style:none;font-size:14px}
+nav ul a{color:var(--muted)}
+nav ul a:hover{color:var(--text);text-decoration:none}
+
+/* hero */
+.hero{padding:96px 0 72px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:640px;height:640px;background:radial-gradient(circle,rgba(94,224,208,.16),transparent 60%);pointer-events:none}
+.hero::after{content:"";position:absolute;left:-200px;bottom:-300px;width:600px;height:600px;background:radial-gradient(circle,rgba(167,139,250,.14),transparent 60%);pointer-events:none}
+.eyebrow{color:var(--accent);font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-.02em;margin-bottom:22px}
+.hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:680px;margin-bottom:32px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--text)}
+.btn.primary{background:var(--accent);color:#06201d;border-color:var(--accent)}
+.btn:hover{text-decoration:none;filter:brightness(1.1)}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.chip{font-size:13px;padding:5px 12px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
+
+/* index grid */
+section.block{padding:72px 0;border-top:1px solid var(--line)}
+h2.section{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:28px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;color:var(--text);transition:border-color .2s,transform .2s}
+.tile:hover{text-decoration:none;border-color:var(--accent);transform:translateY(-2px)}
+.tile .n{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.08em}
+.tile h3{font-size:18px;margin:6px 0 4px}
+.tile p{font-size:14px;color:var(--muted)}
+
+/* project */
+.project{padding:80px 0;border-top:1px solid var(--line);scroll-margin-top:60px}
+.project header{margin-bottom:28px}
+.project .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.project h2{font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.01em;margin-bottom:12px}
+.project .sub{font-size:19px;color:var(--muted);max-width:760px}
+.cols{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;margin-top:32px}
+.cols .body p{margin-bottom:14px}
+.meta{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:20px;font-size:14px;align-self:start}
+.meta dt{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-top:14px}
+.meta dt:first-child{margin-top:0}
+.meta dd{margin-top:3px}
+.meta .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.meta .chips .chip{font-size:12px;padding:3px 10px}
+
+/* media */
+.media{margin-top:8px}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:var(--radius);overflow:hidden;cursor:pointer;background-color:#10131f;background-image:radial-gradient(circle at 70% 30%,rgba(94,224,208,.25),transparent 55%),radial-gradient(circle at 20% 80%,rgba(167,139,250,.25),transparent 55%);background-position:center;background-size:cover;background-repeat:no-repeat}
+.yt:hover{text-decoration:none}
+.yt::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.55))}
+.yt .play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(11,13,20,.75);border:2px solid var(--accent);transition:transform .2s}
+.yt .play::after{content:"";position:absolute;left:30px;top:22px;border-style:solid;border-width:16px 0 16px 24px;border-color:transparent transparent transparent var(--accent)}
+.yt:hover .play{transform:scale(1.08)}
+.yt .cap{position:absolute;left:16px;bottom:12px;color:#fff;font-size:14px;font-weight:600;z-index:1}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
+.shots figure{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px}
+.shots img{width:100%;display:block;border-radius:6px}
+.shots.three{grid-template-columns:repeat(3,1fr);margin-top:16px}
+.shots.phones{max-width:620px}
+.shots .photo{aspect-ratio:4/3;object-fit:cover}
+.shots figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+
+/* diagrams */
+.flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:8px}
+.flow .step{flex:1 1 160px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px;position:relative}
+.flow .step b{display:block;color:var(--accent);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.flow .step span{font-size:14px;color:var(--muted)}
+.flow .arrow{align-self:center;color:var(--accent);font-size:22px}
+.note{font-size:13px;color:var(--muted);margin-top:14px;font-style:italic}
+.planets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
+.planet{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px}
+.planet b{display:block;font-size:14px;margin-bottom:4px}
+.planet i{display:block;width:34px;height:34px;border-radius:50%;margin-bottom:10px}
+.planet span{color:var(--muted)}
+
+/* small projects */
+.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.mini article h3{font-size:22px;margin:10px 0 6px}
+.mini article p{color:var(--muted);font-size:15px;margin-bottom:6px}
+
+footer{padding:72px 0;border-top:1px solid var(--line);text-align:center}
+footer h2{font-size:32px;margin-bottom:10px}
+footer p{color:var(--muted);margin-bottom:24px}
+footer small{display:block;margin-top:40px;color:#5d6380;font-size:12px}
+
+@media (max-width:820px){
+  nav ul{display:none}
+  .cols{grid-template-columns:1fr;gap:24px}
+  .shots{grid-template-columns:repeat(2,1fr)}
+  .planets{grid-template-columns:repeat(2,1fr)}
+  .mini{grid-template-columns:1fr}
+  .flow .arrow{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Gabriel Malandrino</a>
+    <ul>
+      <li><a href="#progetti">Progetti</a></li>
+      <li><a href="#tesi">XR</a></li>
+      <li><a href="#alien-cave">Technical art</a></li>
+      <li><a href="#easy-reading">UX</a></li>
+      <li><a href="#contatti">Contatti</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">Portfolio · 2026</div>
+    <h1>Esperienze immersive,<br><span>progettate e raccontate.</span></h1>
+    <p class="lead">Sono Gabriel Malandrino, laureato con 110 e lode in Ingegneria del Cinema e dei Mezzi di Comunicazione al Politecnico di Torino, laurea magistrale in classe LM-32 (Ingegneria Informatica). Sviluppo applicazioni XR in Unity, costruisco mondi in Unreal Engine e progetto interazioni partendo dagli utenti, con l'occhio di chi viene dal video.</p>
+    <div class="btns">
+      <a class="btn primary" href="#progetti">Guarda i progetti</a>
+      <a class="btn" href="#contatti">Contattami</a>
+      <a class="btn" href="portfolio-gabriel-malandrino.pdf" target="_blank" rel="noopener">Portfolio in PDF</a>
+    </div>
+    <div class="skills">
+      <span class="chip">Unity · C#</span><span class="chip">Meta Quest</span><span class="chip">Unreal Engine 5</span><span class="chip">Blender</span><span class="chip">Test con utenti</span><span class="chip">Sviluppo con AI generativa</span><span class="chip">Nuke</span><span class="chip">DaVinci Resolve</span>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="progetti">
+  <div class="wrap">
+    <h2 class="section">Progetti</h2>
+    <div class="grid">
+      <a class="tile" href="#tesi"><div class="n">01 · XR</div><h3>Formazione VR</h3><p>App Meta Quest per tecnici drone-in-a-box. Tesi magistrale.</p></a>
+      <a class="tile" href="#atlantis"><div class="n">02 · VR / Serious game</div><h3>Atlantis</h3><p>Il mito di Atlantide raccontato con un gioco per la scuola.</p></a>
+      <a class="tile" href="#alien-cave"><div class="n">03 · Technical art</div><h3>Alien Cave</h3><p>Worldbuilding e cinematica in Unreal Engine 5.</p></a>
+      <a class="tile" href="#ricarica"><div class="n">04 · IoT / Interaction</div><h3>RicaRica</h3><p>Vending machine di powerbank che si usa solo con l'app.</p></a>
+      <a class="tile" href="#easy-reading"><div class="n">05 · UX design</div><h3>Easy Reading</h3><p>Una web app per riavvicinare gli adulti alla lettura.</p></a>
+      <a class="tile" href="#core-protocol"><div class="n">06 · Game design</div><h3>Core Protocol</h3><p>Platform 2D: otto pianeti, otto modi di muoversi.</p></a>
+      <a class="tile" href="#altri"><div class="n">07 · Animazione e VFX</div><h3>Punikin, Alien Cola, Sweeter Together</h3><p>Corto 3D, spot con VFX, remake in computer animation.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- 01 TESI -->
+<article class="project" id="tesi">
+  <div class="wrap">
+    <header>
+      <div class="tag">01 · Tesi magistrale · XR</div>
+      <h2>Formazione VR per tecnici drone-in-a-box</h2>
+      <p class="sub">Un'applicazione immersiva per Meta Quest che insegna a installare e mantenere sistemi drone-in-a-box.</p>
+    </header>
+    <div class="flow">
+      <div class="step"><b>1 · Impara</b><span>Formazione guidata passo per passo, dentro l'ambiente di lavoro.</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>2 · Esercitati</b><span>Esercitazione libera con aiuti quando servono.</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>3 · Verifica</b><span>Test finale con resoconto degli errori e grafici dei risultati.</span></div>
+    </div>
+    <p class="note">Progetto sotto embargo: immagini e dettagli non sono pubblicabili. Sono disponibile a parlarne in colloquio.</p>
+    <div class="cols">
+      <div class="body">
+        <p>Ho sviluppato da solo l'intera applicazione in Unity, dalla struttura del percorso didattico alle interazioni in realtà virtuale. Gli script C# li ho scritti con il supporto dell'AI generativa: li generavo, li testavo nell'app, li correggevo e li modificavo in base al risultato.</p>
+        <p>L'ho poi valutata con utenti reali tramite questionari standard su usabilità (SUS), coinvolgimento (UES-SF) e malessere da realtà virtuale (VRSQ).</p>
+      </div>
+      <dl class="meta">
+        <dt>Contesto</dt><dd>Tesi magistrale, Politecnico di Torino</dd>
+        <dt>Ruolo</dt><dd>Progettazione e sviluppo completo, test con utenti</dd>
+        <dt>Strumenti</dt><dd class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Meta Quest</span><span class="chip">Blender</span></dd>
+      </dl>
+    </div>
+  </div>
+</article>
+
+<!-- 02 ATLANTIS -->
+<article class="project" id="atlantis">
+  <div class="wrap">
+    <header>
+      <div class="tag">02 · Realtà virtuale · Serious game</div>
+      <h2>Atlantis</h2>
+      <p class="sub">Un serious game in prima persona che avvicina gli studenti di elementari e medie al mito di Atlantide raccontato da Platone nel Timeo e nel Crizia.</p>
+    </header>
+    <div class="media"><a class="yt" href="https://youtu.be/HxbQB8qKnFE" target="_blank" rel="noopener" data-id="HxbQB8qKnFE" aria-label="Guarda il video di Atlantis"><span class="play"></span><span class="cap">Gameplay · 1:22</span></a></div>
+    <div class="cols">
+      <div class="body">
+        <p>Il giocatore esplora l'isola seguendo una guida e interagisce con l'ambiente per scoprire la storia della città perduta.</p>
+        <p>Mi sono occupato di una parte degli asset 3D (ognuno nel team ne ha realizzati alcuni), di alcune delle interazioni, del minigioco di raccolta e posizionamento degli oggetti e dello snap del medaglione nel mosaico.</p>
+        <p><a href="https://jolneko.itch.io/atlantis" target="_blank" rel="noopener">Scarica e gioca su itch.io →</a></p>
+      </div>
+      <dl class="meta">
+        <dt>Contesto</dt><dd>Corso di Realtà Virtuale, Politecnico di Torino</dd>
+        <dt>Team</dt><dd>5 persone</dd>
+        <dt>Ruolo</dt><dd>Parte degli asset 3D e delle interazioni, minigioco, snap del medaglione</dd>
+        <dt>Strumenti</dt><dd class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Blender</span></dd>
+      </dl>
+    </div>
+  </div>
+</article>
+
+<!-- 03 ALIEN CAVE -->
+<article class="project" id="alien-cave">
+  <div class="wrap">
+    <header>
+      <div class="tag">03 · Technical art · Unreal Engine 5</div>
+      <h2>Alien Cave</h2>
+      <p class="sub">Un pianeta alieno avvolto dalla nebbia, una grotta bioluminescente e una navicella che precipita. Worldbuilding e cinematica di 50 secondi.</p>
+    </header>
+    <div class="media"><a class="yt" href="https://youtu.be/oX_h0orqZss" target="_blank" rel="noopener" data-id="oX_h0orqZss" aria-label="Guarda la cinematica di Alien Cave"><span class="play"></span><span class="cap">Cinematica · 0:52</span></a></div>
+    <div class="cols">
+      <div class="body">
+        <p><strong>Ambiente.</strong> Materiale del terreno procedurale che passa da erba a roccia in base alla pendenza, vegetazione e liane distribuite con PCG, vento nei materiali, post process freddo per far risaltare le piante luminose.</p>
+        <p><strong>Effetti.</strong> Sistemi Niagara per il campo di asteroidi con collisioni sulla navicella, la foschia che sale dal terreno, il fumo e il fuoco sul relitto.</p>
+        <p><strong>Personaggi.</strong> Due MetaHuman: l'astronauta e la nativa del pianeta, ricostruita dal volto di una persona reale con FaceBuilder e MetaHuman Identity. Animazioni da motion capture con DeepMotion e Mixamo, animazione facciale con Live Link Face e da audio.</p>
+        <p><strong>Cinematica.</strong> 10 inquadrature montate in Sequencer, con un montaggio alternato tra la navicella in avaria e la calma del pianeta fino allo schianto. Le sequenze dello spazio e del pianeta, costruite come due livelli separati, sono state unite alla fine in DaVinci Resolve.</p>
+        <p>In un secondo lavoro abbiamo confrontato fotogrammetria (RealityScan) e Gaussian splatting sulla stessa stanza, importando entrambi in Unreal.</p>
+      </div>
+      <dl class="meta">
+        <dt>Contesto</dt><dd>Corso di Technical Art, Politecnico di Torino</dd>
+        <dt>Team</dt><dd>3 persone, lavoro svolto insieme su un'unica postazione: ogni parte è stata decisa e realizzata in gruppo</dd>
+        <dt>Strumenti</dt><dd class="chips"><span class="chip">Unreal Engine 5 (Niagara, PCG, MetaHuman, Sequencer)</span><span class="chip">Blender</span><span class="chip">DeepMotion</span><span class="chip">RealityScan</span><span class="chip">DaVinci Resolve</span></dd>
+      </dl>
+    </div>
+  </div>
+</article>
+
+<!-- 04 RICARICA -->
+<article class="project" id="ricarica">
+  <div class="wrap">
+    <header>
+      <div class="tag">04 · Digital interaction design · IoT</div>
+      <h2>RicaRica</h2>
+      <p class="sub">Una vending machine per noleggiare powerbank senza interfaccia fisica: si usa solo dall'app, che parla con la macchina attraverso i suoni.</p>
+    </header>
+    <div class="flow">
+      <div class="step"><b>App</b><span>L'utente prenota un powerbank e il telefono emette una sequenza di toni DTMF.</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>ESP32</b><span>Il microfono riconosce il codice, i LED guidano l'utente, il servomotore sblocca lo sportello.</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>Sensori</b><span>RFID verifica il powerbank restituito, gli ultrasuoni capiscono quando lo sportello è chiuso.</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>Firebase</b><span>Lo stato di ogni sportello e noleggio è sincronizzato con l'app.</span></div>
+    </div>
+    <div class="shots three">
+      <figure><img class="photo" src="img/rr-prototipo.jpg" alt="Prototipo in legno della vending machine con due sportelli" loading="lazy"><figcaption>Prototipo in legno</figcaption></figure>
+      <figure><img class="photo" src="img/rr-interno.jpg" alt="Interno del prototipo con sensori a ultrasuoni ed elettronica" loading="lazy"><figcaption>Sensori ed elettronica</figcaption></figure>
+      <figure><img class="photo" src="img/rr-led.jpg" alt="Anello LED NeoPixel acceso durante i test" loading="lazy"><figcaption>Feedback LED in test</figcaption></figure>
+    </div>
+    <div class="shots three phones">
+      <figure><img src="img/rr-mappa.jpg" alt="App: mappa delle stazioni a Torino" loading="lazy"><figcaption>Mappa stazioni</figcaption></figure>
+      <figure><img src="img/rr-catalogo.jpg" alt="App: catalogo dei powerbank con tariffe" loading="lazy"><figcaption>Catalogo</figcaption></figure>
+      <figure><img src="img/rr-sportello.jpg" alt="App: slot trovato, apri sportello" loading="lazy"><figcaption>Apertura sportello</figcaption></figure>
+    </div>
+    <div class="cols">
+      <div class="body">
+        <p>Il prototipo fisico l'ha costruito una mia collega; insieme abbiamo deciso quali componenti usare e come farli funzionare. Io mi sono occupato dell'elettronica su ESP32: non conoscendo il C, ho generato il codice con l'AI, poi l'ho testato sul prototipo, corretto e modificato in base al comportamento reale, fino all'integrazione con l'app tramite Firebase.</p>
+        <p>Il prototipo ha posto problemi reali, risolti via software: antenne RFID troppo deboli (guadagno forzato al massimo nei registri del sensore), letture rumorose degli ultrasuoni (filtro che ignora i valori di errore), falsi input del microfono (controllo sulla lunghezza del codice) e servomotori montati a specchio (parametri di apertura per ogni sportello).</p>
+      </div>
+      <dl class="meta">
+        <dt>Contesto</dt><dd>Corso di Digital Interaction Design, Politecnico di Torino</dd>
+        <dt>Team</dt><dd>4 persone</dd>
+        <dt>Ruolo</dt><dd>Scelta dei componenti, elettronica e codice ESP32 (con AI), test</dd>
+        <dt>Strumenti</dt><dd class="chips"><span class="chip">ESP32</span><span class="chip">Arduino</span><span class="chip">Sensori RFID e ultrasuoni</span><span class="chip">Firebase</span></dd>
+      </dl>
+    </div>
+  </div>
+</article>
+
+<!-- 05 EASY READING -->
+<article class="project" id="easy-reading">
+  <div class="wrap">
+    <header>
+      <div class="tag">05 · User experience design</div>
+      <h2>Easy Reading</h2>
+      <p class="sub">Una web app per riavvicinare alla lettura gli adulti tra 25 e 55 anni, la fascia che legge meno.</p>
+    </header>
+    <div class="shots">
+      <figure><img src="img/er-carta.jpg" alt="Prototipo di carta della schermata profilo" loading="lazy"><figcaption>Prototipo di carta</figcaption></figure>
+      <figure><img src="img/er-home.jpg" alt="Home dell'app con libri in lettura e libri degli amici" loading="lazy"><figcaption>Home</figcaption></figure>
+      <figure><img src="img/er-quiz.jpg" alt="Schermata iniziale del quiz Super Consigli" loading="lazy"><figcaption>Quiz Super Consigli</figcaption></figure>
+      <figure><img src="img/er-libro.jpg" alt="Pagina di un libro con stato di lettura" loading="lazy"><figcaption>Pagina libro</figcaption></figure>
+    </div>
+    <div class="cols">
+      <div class="body">
+        <p><strong>Ricerca.</strong> Dati ISTAT, analisi di app e club del libro esistenti e cinque interviste hanno fatto emergere tre bisogni: sentirsi motivati, sfruttare il poco tempo libero, spendere poco.</p>
+        <p><strong>Soluzione.</strong> Liste di libri condivisibili con gli amici, un quiz che consiglia cosa leggere e lo scambio di libri usati.</p>
+        <p><strong>Processo.</strong> Storyboard, prototipi di carta, valutazione euristica, prototipo Figma e infine un'app funzionante, testata con utenti: tutti hanno completato i task e tutti hanno detto che l'app li invoglierebbe a leggere.</p>
+        <p><strong>Il mio contributo.</strong> Ho realizzato i prototipi di carta e il database dell'app su Firebase, e ho partecipato con il team alle altre fasi.</p>
+      </div>
+      <dl class="meta">
+        <dt>Contesto</dt><dd>Corso di User Experience Design, Politecnico di Torino</dd>
+        <dt>Team</dt><dd>4 persone</dd>
+        <dt>Ruolo</dt><dd>Prototipi di carta, database, ricerca e test con il team</dd>
+        <dt>Strumenti</dt><dd class="chips"><span class="chip">Prototipi di carta</span><span class="chip">Firebase Realtime Database</span></dd>
+      </dl>
+    </div>
+  </div>
+</article>
+
+<!-- 06 CORE PROTOCOL -->
+<article class="project" id="core-protocol">
+  <div class="wrap">
+    <header>
+      <div class="tag">06 · Game design and gamification</div>
+      <h2>Core Protocol</h2>
+      <p class="sub">Un platform 2D in pixel art: il piccolo robot Echo visita otto pianeti per scoprire perché i robot esploratori hanno smesso di comunicare.</p>
+    </header>
+    <div class="media" style="margin-bottom:14px"><a class="yt" href="https://youtu.be/Ypo7eiqfj88" target="_blank" rel="noopener" data-id="Ypo7eiqfj88" aria-label="Guarda il trailer di Core Protocol"><span class="play"></span><span class="cap">Trailer di lancio</span></a></div>
+    <div class="planets">
+      <div class="planet"><i style="background:radial-gradient(circle at 30% 30%,#9be7ff,#2a6f97)"></i><b>Cryonos</b><span>Ghiaccio e gravità bassa. Potere: dash.</span></div>
+      <div class="planet"><i style="background:radial-gradient(circle at 30% 30%,#d9d9d9,#555)"></i><b>Ferrion</b><span>Metallo e gravità forte. Potere: stivali magnetici.</span></div>
+      <div class="planet"><i style="background:radial-gradient(circle at 30% 30%,#ffb86b,#a23e48)"></i><b>7 robot da salvare</b><span>Ognuno con un'abilità o un indizio sul mistero.</span></div>
+      <div class="planet"><i style="background:radial-gradient(circle at 30% 30%,#c4a7ff,#3b2a6f)"></i><b>3 finali</b><span>Decisi dal tempo e dai microchip raccolti.</span></div>
+    </div>
+    <div class="cols">
+      <div class="body">
+        <p>Ogni pianeta cambia le regole del movimento e ogni robot salvato dà a Echo una nuova abilità. Microchip nascosti nei livelli determinano quale dei tre finali si ottiene.</p>
+        <p>Il pitch copre storia, personaggi, meccaniche, target, budget (297.000 €), break-even e un piano di marketing che parte da Torino per arrivare a fiere come London Games Festival e Nordic Game.</p>
+      </div>
+      <dl class="meta">
+        <dt>Contesto</dt><dd>Corso di Game Design and Gamification, Politecnico di Torino</dd>
+        <dt>Team</dt><dd>6 persone</dd>
+        <dt>Ruolo</dt><dd>Video, parte del marketing, AI generativa</dd>
+        <dt>Riferimenti</dt><dd>Celeste, Haiku the Robot</dd>
+      </dl>
+    </div>
+  </div>
+</article>
+
+<!-- 07 ALTRI -->
+<section class="project" id="altri">
+  <div class="wrap">
+    <header>
+      <div class="tag">07 · Animazione e VFX</div>
+      <h2>Altri lavori</h2>
+    </header>
+    <div class="mini">
+      <article>
+        <a class="yt" href="https://youtu.be/kaLtQ-7rJBo" target="_blank" rel="noopener" data-id="kaLtQ-7rJBo" aria-label="Guarda il video di Punikin"><span class="play"></span></a>
+        <h3>Punikin</h3>
+        <p>Progetto di un corto d'animazione 3D di circa 8 minuti: una zucca di Halloween diventa la sentinella di speranza di un ragazzo che aspetta il ritorno del padre dalla guerra. Il video è la demo di 45 secondi realizzata per il pitch, per chiedere i finanziamenti, insieme a budget e piano di finanziamento.</p>
+        <p><strong>Ruolo:</strong> ambienti 3D, shader e look development per l'estetica acquerello, sound design e compositing. Blender, team di 5.</p>
+      </article>
+      <article>
+        <a class="yt" href="https://youtu.be/YAX7i4YIrzI" target="_blank" rel="noopener" data-id="YAX7i4YIrzI" aria-label="Guarda lo spot Alien Cola"><span class="play"></span></a>
+        <h3>Alien Cola</h3>
+        <p>Spot di una bibita in live action con VFX: Marco apre il frigo e trova una grotta fiorita, da cui un piccolo alieno dispettoso spunta e gli ruba la lattina.</p>
+        <p><strong>Ruolo:</strong> ideazione e riprese con il team, poi effetti luminosi e color correction. Nuke, Tripo, Blender.</p>
+      </article>
+      <article>
+        <a class="yt" href="https://youtu.be/bWCyehSkh0c" target="_blank" rel="noopener" data-id="bWCyehSkh0c" aria-label="Guarda il remake di Sweeter Together"><span class="play"></span></a>
+        <h3>Sweeter Together, remake</h3>
+        <p>Riproduzione in computer animation dello spot McVitie's "Sweeter Together". Progetto didattico non commerciale.</p>
+        <p><strong>Ruolo:</strong> animazione di 2-3 inquadrature dello spot. Blender.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer id="contatti">
+  <div class="wrap">
+    <h2>Lavoriamo insieme</h2>
+    <p>Cerco opportunità come XR developer, technical artist, UX/interaction designer o in ruoli vicini tra sviluppo interattivo, 3D e contenuti video. Base a Rivoli (TO).</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn primary" href="mailto:malandrinogabriel02@gmail.com">malandrinogabriel02@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/gabriel-malandrino" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <small>© 2026 Gabriel Malandrino</small>
+  </div>
+</footer>
+
+<script>
+{
+  const inline = /github\.io$/.test(location.hostname);
+  document.querySelectorAll('.yt').forEach(el => {
+    const id = el.dataset.id;
+    el.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg),' + getComputedStyle(el).backgroundImage;
+    if (!inline) return;
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.title = el.getAttribute('aria-label') || 'Video';
+      el.innerHTML = '';
+      el.appendChild(f);
+      el.removeAttribute('href');
+    }, {once:true});
+  });
+}
+</script>
+</body>
+</html>
