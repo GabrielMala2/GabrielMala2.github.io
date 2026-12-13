@@ -14,7 +14,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="it" href="https://gabrielmala2.github.io/">
+<link rel="alternate" hreflang="en" href="https://gabrielmala2.github.io/?lang=en">
 <style>
 :root{
   --bg:#0b0d14; --bg2:#121522; --card:#161a29; --line:#262b40;
@@ -35,6 +38,11 @@ nav .logo{font-weight:700;letter-spacing:.02em;color:var(--text)}
 nav ul{display:flex;gap:22px;list-style:none;font-size:14px}
 nav ul a{color:var(--muted)}
 nav ul a:hover{color:var(--text);text-decoration:none}
+nav .right{display:flex;align-items:center;gap:22px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px}
+.lang button{background:none;border:0;color:var(--muted);font:600 12px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.06em;padding:6px 10px;border-radius:999px;cursor:pointer}
+.lang button:hover{color:var(--text)}
+.lang button[aria-pressed="true"]{background:var(--accent);color:#06201d}
 
 /* hero */
 .hero{padding:96px 0 72px;position:relative;overflow:hidden}
@@ -132,43 +140,49 @@ footer small{display:block;margin-top:40px;color:#5d6380;font-size:12px}
 <nav>
   <div class="wrap">
     <a class="logo" href="#top">Gabriel Malandrino</a>
+    <div class="right">
     <ul>
-      <li><a href="#progetti">Progetti</a></li>
+      <li><a href="#progetti" data-en="Projects">Progetti</a></li>
       <li><a href="#tesi">XR</a></li>
       <li><a href="#alien-cave">Technical art</a></li>
       <li><a href="#easy-reading">UX</a></li>
-      <li><a href="#contatti">Contatti</a></li>
+      <li><a href="#contatti" data-en="Contact">Contatti</a></li>
     </ul>
+    <div class="lang" role="group" aria-label="Lingua / Language">
+      <button type="button" data-lang="it" lang="it" aria-pressed="true" title="Italiano">IT</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
+    </div>
+    </div>
   </div>
 </nav>
 
 <header class="hero" id="top">
   <div class="wrap">
     <div class="eyebrow">Portfolio · 2026</div>
-    <h1>Esperienze immersive,<br><span>progettate e raccontate.</span></h1>
-    <p class="lead">Sono Gabriel Malandrino, laureato con 110 e lode in Ingegneria del Cinema e dei Mezzi di Comunicazione al Politecnico di Torino, laurea magistrale in classe LM-32 (Ingegneria Informatica). Sviluppo applicazioni XR in Unity, costruisco mondi in Unreal Engine e progetto interazioni partendo dagli utenti, con l'occhio di chi viene dal video.</p>
+    <h1 data-en="Immersive experiences,<br><span>designed and told.</span>">Esperienze immersive,<br><span>progettate e raccontate.</span></h1>
+    <p class="lead" data-en="I'm Gabriel Malandrino. I graduated 110/110 cum laude with a Master's degree in Cinema and Media Engineering from Politecnico di Torino (LM-32, Computer Engineering class). I develop XR applications in Unity, build worlds in Unreal Engine and design interactions starting from users, with the eye of someone who comes from video.">Sono Gabriel Malandrino, laureato con 110 e lode in Ingegneria del Cinema e dei Mezzi di Comunicazione al Politecnico di Torino, laurea magistrale in classe LM-32 (Ingegneria Informatica). Sviluppo applicazioni XR in Unity, costruisco mondi in Unreal Engine e progetto interazioni partendo dagli utenti, con l'occhio di chi viene dal video.</p>
     <div class="btns">
-      <a class="btn primary" href="#progetti">Guarda i progetti</a>
-      <a class="btn" href="#contatti">Contattami</a>
-      <a class="btn" href="portfolio-gabriel-malandrino.pdf" target="_blank" rel="noopener">Portfolio in PDF</a>
+      <a class="btn primary" href="#progetti" data-en="See the projects">Guarda i progetti</a>
+      <a class="btn" href="#contatti" data-en="Get in touch">Contattami</a>
+      <a class="btn" href="portfolio-gabriel-malandrino.pdf" target="_blank" rel="noopener" data-en="PDF portfolio (Italian)">Portfolio in PDF</a>
     </div>
     <div class="skills">
-      <span class="chip">Unity · C#</span><span class="chip">Meta Quest</span><span class="chip">Unreal Engine 5</span><span class="chip">Blender</span><span class="chip">Test con utenti</span><span class="chip">Sviluppo con AI generativa</span><span class="chip">Nuke</span><span class="chip">DaVinci Resolve</span>
+      <span class="chip">Unity · C#</span><span class="chip">Meta Quest</span><span class="chip">Unreal Engine 5</span><span class="chip">Blender</span><span class="chip" data-en="User testing">Test con utenti</span><span class="chip" data-en="Development with generative AI">Sviluppo con AI generativa</span><span class="chip">Nuke</span><span class="chip">DaVinci Resolve</span>
     </div>
   </div>
 </header>
 
 <section class="block" id="progetti">
   <div class="wrap">
-    <h2 class="section">Progetti</h2>
+    <h2 class="section" data-en="Projects">Progetti</h2>
     <div class="grid">
-      <a class="tile" href="#tesi"><div class="n">01 · XR</div><h3>Formazione VR</h3><p>App Meta Quest per tecnici drone-in-a-box. Tesi magistrale.</p></a>
-      <a class="tile" href="#atlantis"><div class="n">02 · Serious game · PC</div><h3>Atlantis</h3><p>Il mito di Atlantide raccontato con un gioco per la scuola.</p></a>
-      <a class="tile" href="#alien-cave"><div class="n">03 · Technical art</div><h3>Alien Cave</h3><p>Worldbuilding e cinematica in Unreal Engine 5.</p></a>
-      <a class="tile" href="#ricarica"><div class="n">04 · IoT / Interaction</div><h3>RicaRica</h3><p>Vending machine di powerbank che si usa solo con l'app.</p></a>
-      <a class="tile" href="#easy-reading"><div class="n">05 · UX design</div><h3>Easy Reading</h3><p>Una web app per riavvicinare gli adulti alla lettura.</p></a>
-      <a class="tile" href="#core-protocol"><div class="n">06 · Game design</div><h3>Core Protocol</h3><p>Platform 2D: otto pianeti, otto modi di muoversi.</p></a>
-      <a class="tile" href="#altri"><div class="n">07 · Animazione e VFX</div><h3>Punikin, Alien Cola, Sweeter Together</h3><p>Corto 3D, spot con VFX, remake in computer animation.</p></a>
+      <a class="tile" href="#tesi"><div class="n">01 · XR</div><h3 data-en="VR training">Formazione VR</h3><p data-en="Meta Quest app for drone-in-a-box technicians. Master's thesis.">App Meta Quest per tecnici drone-in-a-box. Tesi magistrale.</p></a>
+      <a class="tile" href="#atlantis"><div class="n">02 · Serious game · PC</div><h3>Atlantis</h3><p data-en="The myth of Atlantis told through a game for schools.">Il mito di Atlantide raccontato con un gioco per la scuola.</p></a>
+      <a class="tile" href="#alien-cave"><div class="n">03 · Technical art</div><h3>Alien Cave</h3><p data-en="Worldbuilding and cinematic in Unreal Engine 5.">Worldbuilding e cinematica in Unreal Engine 5.</p></a>
+      <a class="tile" href="#ricarica"><div class="n">04 · IoT / Interaction</div><h3>RicaRica</h3><p data-en="A power bank vending machine you use only through the app.">Vending machine di powerbank che si usa solo con l'app.</p></a>
+      <a class="tile" href="#easy-reading"><div class="n">05 · UX design</div><h3>Easy Reading</h3><p data-en="A web app that brings adults back to reading.">Una web app per riavvicinare gli adulti alla lettura.</p></a>
+      <a class="tile" href="#core-protocol"><div class="n">06 · Game design</div><h3>Core Protocol</h3><p data-en="2D platformer: eight planets, eight ways to move.">Platform 2D: otto pianeti, otto modi di muoversi.</p></a>
+      <a class="tile" href="#altri"><div class="n" data-en="07 · Animation and VFX">07 · Animazione e VFX</div><h3>Punikin, Alien Cola, Sweeter Together</h3><p data-en="3D short, VFX commercial, computer animation remake.">Corto 3D, spot con VFX, remake in computer animation.</p></a>
     </div>
   </div>
 </section>
@@ -177,27 +191,27 @@ footer small{display:block;margin-top:40px;color:#5d6380;font-size:12px}
 <article class="project" id="tesi">
   <div class="wrap">
     <header>
-      <div class="tag">01 · Tesi magistrale · XR</div>
-      <h2>Formazione VR per tecnici drone-in-a-box</h2>
-      <p class="sub">Un'applicazione immersiva per Meta Quest che insegna a installare e mantenere sistemi drone-in-a-box.</p>
+      <div class="tag" data-en="01 · Master's thesis · XR">01 · Tesi magistrale · XR</div>
+      <h2 data-en="VR training for drone-in-a-box technicians">Formazione VR per tecnici drone-in-a-box</h2>
+      <p class="sub" data-en="An immersive Meta Quest application that teaches technicians how to install and maintain drone-in-a-box systems.">Un'applicazione immersiva per Meta Quest che insegna a installare e mantenere sistemi drone-in-a-box.</p>
     </header>
     <div class="flow">
-      <div class="step"><b>1 · Impara</b><span>Formazione guidata passo per passo, dentro l'ambiente di lavoro.</span></div>
+      <div class="step"><b data-en="1 · Learn">1 · Impara</b><span data-en="Step-by-step guided training inside the work environment.">Formazione guidata passo per passo, dentro l'ambiente di lavoro.</span></div>
       <div class="arrow">→</div>
-      <div class="step"><b>2 · Esercitati</b><span>Esercitazione libera con aiuti quando servono.</span></div>
+      <div class="step"><b data-en="2 · Practice">2 · Esercitati</b><span data-en="Free practice with hints when needed.">Esercitazione libera con aiuti quando servono.</span></div>
       <div class="arrow">→</div>
-      <div class="step"><b>3 · Verifica</b><span>Test finale con resoconto degli errori e grafici dei risultati.</span></div>
+      <div class="step"><b data-en="3 · Test">3 · Verifica</b><span data-en="Final test with an error report and result charts.">Test finale con resoconto degli errori e grafici dei risultati.</span></div>
     </div>
-    <p class="note">Progetto sotto embargo: immagini e dettagli non sono pubblicabili. Sono disponibile a parlarne in colloquio.</p>
+    <p class="note" data-en="The project is under embargo, so images and details can't be published. I'm happy to talk about it in an interview.">Progetto sotto embargo: immagini e dettagli non sono pubblicabili. Sono disponibile a parlarne in colloquio.</p>
     <div class="cols">
       <div class="body">
-        <p>Ho sviluppato da solo l'intera applicazione in Unity, dalla struttura del percorso didattico alle interazioni in realtà virtuale. Gli script C# li ho scritti con il supporto dell'AI generativa: li generavo, li testavo nell'app, li correggevo e li modificavo in base al risultato.</p>
-        <p>L'ho poi valutata con utenti reali tramite questionari standard su usabilità (SUS), coinvolgimento (UES-SF) e malessere da realtà virtuale (VRSQ).</p>
+        <p data-en="I developed the whole application in Unity on my own, from the structure of the learning path to the VR interactions. I wrote the C# scripts with the help of generative AI: I generated them, tested them in the app, then fixed and adapted them based on the result.">Ho sviluppato da solo l'intera applicazione in Unity, dalla struttura del percorso didattico alle interazioni in realtà virtuale. Gli script C# li ho scritti con il supporto dell'AI generativa: li generavo, li testavo nell'app, li correggevo e li modificavo in base al risultato.</p>
+        <p data-en="I then evaluated it with real users through standard questionnaires on usability (SUS), engagement (UES-SF) and VR sickness (VRSQ).">L'ho poi valutata con utenti reali tramite questionari standard su usabilità (SUS), coinvolgimento (UES-SF) e malessere da realtà virtuale (VRSQ).</p>
       </div>
       <dl class="meta">
-        <dt>Contesto</dt><dd>Tesi magistrale, Politecnico di Torino</dd>
-        <dt>Ruolo</dt><dd>Progettazione e sviluppo completo, test con utenti</dd>
-        <dt>Strumenti</dt><dd class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Meta Quest</span><span class="chip">Blender</span></dd>
+        <dt data-en="Context">Contesto</dt><dd data-en="Master's thesis, Politecnico di Torino">Tesi magistrale, Politecnico di Torino</dd>
+        <dt data-en="Role">Ruolo</dt><dd data-en="End-to-end design and development, user testing">Progettazione e sviluppo completo, test con utenti</dd>
+        <dt data-en="Tools">Strumenti</dt><dd class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Meta Quest</span><span class="chip">Blender</span></dd>
       </dl>
     </div>
   </div>
@@ -207,22 +221,22 @@ footer small{display:block;margin-top:40px;color:#5d6380;font-size:12px}
 <article class="project" id="atlantis">
   <div class="wrap">
     <header>
-      <div class="tag">02 · Serious game 3D · PC</div>
+      <div class="tag" data-en="02 · 3D serious game · PC">02 · Serious game 3D · PC</div>
       <h2>Atlantis</h2>
-      <p class="sub">Un serious game in prima persona che avvicina gli studenti di elementari e medie al mito di Atlantide raccontato da Platone nel Timeo e nel Crizia.</p>
+      <p class="sub" data-en="A first-person serious game that introduces primary and middle school students to the myth of Atlantis, as told by Plato in the Timaeus and the Critias.">Un serious game in prima persona che avvicina gli studenti di elementari e medie al mito di Atlantide raccontato da Platone nel Timeo e nel Crizia.</p>
     </header>
-    <div class="media"><a class="yt" href="https://youtu.be/HxbQB8qKnFE" target="_blank" rel="noopener" data-id="HxbQB8qKnFE" aria-label="Guarda il video di Atlantis"><span class="play"></span><span class="cap">Gameplay · 1:22</span></a></div>
+    <div class="media"><a class="yt" href="https://youtu.be/HxbQB8qKnFE" target="_blank" rel="noopener" data-id="HxbQB8qKnFE" aria-label="Guarda il video di Atlantis" data-en-aria-label="Watch the Atlantis video"><span class="play"></span><span class="cap">Gameplay · 1:22</span></a></div>
     <div class="cols">
       <div class="body">
-        <p>Il giocatore esplora l'isola seguendo una guida e interagisce con l'ambiente per scoprire la storia della città perduta.</p>
-        <p>Mi sono occupato di una parte degli asset 3D (ognuno nel team ne ha realizzati alcuni), di alcune delle interazioni, del minigioco di raccolta e posizionamento degli oggetti e dello snap del medaglione nel mosaico.</p>
-        <p><a href="https://jolneko.itch.io/atlantis" target="_blank" rel="noopener">Scarica e gioca su itch.io →</a></p>
+        <p data-en="The player explores the island following a guide and interacts with the environment to uncover the story of the lost city.">Il giocatore esplora l'isola seguendo una guida e interagisce con l'ambiente per scoprire la storia della città perduta.</p>
+        <p data-en="I made part of the 3D assets (each team member made some), some of the interactions, the object collection and placement minigame, and the snapping of the medallion into the mosaic.">Mi sono occupato di una parte degli asset 3D (ognuno nel team ne ha realizzati alcuni), di alcune delle interazioni, del minigioco di raccolta e posizionamento degli oggetti e dello snap del medaglione nel mosaico.</p>
+        <p><a href="https://jolneko.itch.io/atlantis" target="_blank" rel="noopener" data-en="Download and play on itch.io →">Scarica e gioca su itch.io →</a></p>
       </div>
       <dl class="meta">
-        <dt>Contesto</dt><dd>Corso di Realtà Virtuale, Politecnico di Torino</dd>
-        <dt>Team</dt><dd>5 persone</dd>
-        <dt>Ruolo</dt><dd>Parte degli asset 3D e delle interazioni, minigioco, snap del medaglione</dd>
-        <dt>Strumenti</dt><dd class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Blender</span></dd>
+        <dt data-en="Context">Contesto</dt><dd data-en="Virtual Reality course, Politecnico di Torino">Corso di Realtà Virtuale, Politecnico di Torino</dd>
+        <dt>Team</dt><dd data-en="5 people">5 persone</dd>
+        <dt data-en="Role">Ruolo</dt><dd data-en="Part of the 3D assets and interactions, minigame, medallion snapping">Parte degli asset 3D e delle interazioni, minigioco, snap del medaglione</dd>
+        <dt data-en="Tools">Strumenti</dt><dd class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Blender</span></dd>
       </dl>
     </div>
   </div>
@@ -234,21 +248,21 @@ footer small{display:block;margin-top:40px;color:#5d6380;font-size:12px}
     <header>
       <div class="tag">03 · Technical art · Unreal Engine 5</div>
       <h2>Alien Cave</h2>
-      <p class="sub">Un pianeta alieno avvolto dalla nebbia, una grotta bioluminescente e una navicella che precipita. Worldbuilding e cinematica di 50 secondi.</p>
+      <p class="sub" data-en="A fog-covered alien planet, a bioluminescent cave and a crashing spaceship. Worldbuilding and a 50-second cinematic.">Un pianeta alieno avvolto dalla nebbia, una grotta bioluminescente e una navicella che precipita. Worldbuilding e cinematica di 50 secondi.</p>
     </header>
-    <div class="media"><a class="yt" href="https://youtu.be/oX_h0orqZss" target="_blank" rel="noopener" data-id="oX_h0orqZss" aria-label="Guarda la cinematica di Alien Cave"><span class="play"></span><span class="cap">Cinematica · 0:52</span></a></div>
+    <div class="media"><a class="yt" href="https://youtu.be/oX_h0orqZss" target="_blank" rel="noopener" data-id="oX_h0orqZss" aria-label="Guarda la cinematica di Alien Cave" data-en-aria-label="Watch the Alien Cave cinematic"><span class="play"></span><span class="cap" data-en="Cinematic · 0:52">Cinematica · 0:52</span></a></div>
     <div class="cols">
       <div class="body">
-        <p><strong>Ambiente.</strong> Materiale del terreno procedurale che passa da erba a roccia in base alla pendenza, vegetazione e liane distribuite con PCG, vento nei materiali, post process freddo per far risaltare le piante luminose.</p>
-        <p><strong>Effetti.</strong> Sistemi Niagara per il campo di asteroidi con collisioni sulla navicella, la foschia che sale dal terreno, il fumo e il fuoco sul relitto.</p>
-        <p><strong>Personaggi.</strong> Due MetaHuman: l'astronauta e la nativa del pianeta, ricostruita dal volto di una persona reale con FaceBuilder e MetaHuman Identity. Animazioni da motion capture con DeepMotion e Mixamo, animazione facciale con Live Link Face e da audio.</p>
-        <p><strong>Cinematica.</strong> 10 inquadrature montate in Sequencer, con un montaggio alternato tra la navicella in avaria e la calma del pianeta fino allo schianto. Le sequenze dello spazio e del pianeta, costruite come due livelli separati, sono state unite alla fine in DaVinci Resolve.</p>
-        <p>In un secondo lavoro abbiamo confrontato fotogrammetria (RealityScan) e Gaussian splatting sulla stessa stanza, importando entrambi in Unreal.</p>
+        <p data-en="<strong>Environment.</strong> A procedural terrain material that blends from grass to rock based on slope, vegetation and vines scattered with PCG, wind in the materials, and a cold post-process look that makes the glowing plants stand out."><strong>Ambiente.</strong> Materiale del terreno procedurale che passa da erba a roccia in base alla pendenza, vegetazione e liane distribuite con PCG, vento nei materiali, post process freddo per far risaltare le piante luminose.</p>
+        <p data-en="<strong>Effects.</strong> Niagara systems for the asteroid field colliding with the spaceship, the mist rising from the ground, and the smoke and fire on the wreck."><strong>Effetti.</strong> Sistemi Niagara per il campo di asteroidi con collisioni sulla navicella, la foschia che sale dal terreno, il fumo e il fuoco sul relitto.</p>
+        <p data-en="<strong>Characters.</strong> Two MetaHumans: the astronaut and the planet's native, rebuilt from a real person's face with FaceBuilder and MetaHuman Identity. Motion capture animation with DeepMotion and Mixamo, facial animation with Live Link Face and from audio."><strong>Personaggi.</strong> Due MetaHuman: l'astronauta e la nativa del pianeta, ricostruita dal volto di una persona reale con FaceBuilder e MetaHuman Identity. Animazioni da motion capture con DeepMotion e Mixamo, animazione facciale con Live Link Face e da audio.</p>
+        <p data-en="<strong>Cinematic.</strong> 10 shots edited in Sequencer, cross-cutting between the failing spaceship and the calm of the planet up to the crash. The space and planet sequences, built as two separate levels, were joined at the end in DaVinci Resolve."><strong>Cinematica.</strong> 10 inquadrature montate in Sequencer, con un montaggio alternato tra la navicella in avaria e la calma del pianeta fino allo schianto. Le sequenze dello spazio e del pianeta, costruite come due livelli separati, sono state unite alla fine in DaVinci Resolve.</p>
+        <p data-en="In a second assignment we compared photogrammetry (RealityScan) and Gaussian splatting on the same room, importing both into Unreal.">In un secondo lavoro abbiamo confrontato fotogrammetria (RealityScan) e Gaussian splatting sulla stessa stanza, importando entrambi in Unreal.</p>
       </div>
       <dl class="meta">
-        <dt>Contesto</dt><dd>Corso di Technical Art, Politecnico di Torino</dd>
-        <dt>Team</dt><dd>3 persone, lavoro svolto insieme su un'unica postazione: ogni parte è stata decisa e realizzata in gruppo</dd>
-        <dt>Strumenti</dt><dd class="chips"><span class="chip">Unreal Engine 5 (Niagara, PCG, MetaHuman, Sequencer)</span><span class="chip">Blender</span><span class="chip">DeepMotion</span><span class="chip">RealityScan</span><span class="chip">DaVinci Resolve</span></dd>
+        <dt data-en="Context">Contesto</dt><dd data-en="Technical Art course, Politecnico di Torino">Corso di Technical Art, Politecnico di Torino</dd>
+        <dt>Team</dt><dd data-en="3 people working together at a single workstation: every part was decided and built as a group">3 persone, lavoro svolto insieme su un'unica postazione: ogni parte è stata decisa e realizzata in gruppo</dd>
+        <dt data-en="Tools">Strumenti</dt><dd class="chips"><span class="chip">Unreal Engine 5 (Niagara, PCG, MetaHuman, Sequencer)</span><span class="chip">Blender</span><span class="chip">DeepMotion</span><span class="chip">RealityScan</span><span class="chip">DaVinci Resolve</span></dd>
       </dl>
     </div>
   </div>
@@ -260,37 +274,37 @@ footer small{display:block;margin-top:40px;color:#5d6380;font-size:12px}
     <header>
       <div class="tag">04 · Digital interaction design · IoT</div>
       <h2>RicaRica</h2>
-      <p class="sub">Una vending machine per noleggiare powerbank senza interfaccia fisica: si usa solo dall'app, che parla con la macchina attraverso i suoni.</p>
+      <p class="sub" data-en="A vending machine for renting power banks with no physical interface: you use it only through the app, which talks to the machine with sound.">Una vending machine per noleggiare powerbank senza interfaccia fisica: si usa solo dall'app, che parla con la macchina attraverso i suoni.</p>
     </header>
     <div class="flow">
-      <div class="step"><b>App</b><span>L'utente prenota un powerbank e il telefono emette una sequenza di toni DTMF.</span></div>
+      <div class="step"><b>App</b><span data-en="The user books a power bank and the phone plays a sequence of DTMF tones.">L'utente prenota un powerbank e il telefono emette una sequenza di toni DTMF.</span></div>
       <div class="arrow">→</div>
-      <div class="step"><b>ESP32</b><span>Il microfono riconosce il codice, i LED guidano l'utente, il servomotore sblocca lo sportello.</span></div>
+      <div class="step"><b>ESP32</b><span data-en="The microphone recognizes the code, LEDs guide the user and a servo motor unlocks the door.">Il microfono riconosce il codice, i LED guidano l'utente, il servomotore sblocca lo sportello.</span></div>
       <div class="arrow">→</div>
-      <div class="step"><b>Sensori</b><span>RFID verifica il powerbank restituito, gli ultrasuoni capiscono quando lo sportello è chiuso.</span></div>
+      <div class="step"><b data-en="Sensors">Sensori</b><span data-en="RFID checks the returned power bank, ultrasonic sensors detect when the door is closed.">RFID verifica il powerbank restituito, gli ultrasuoni capiscono quando lo sportello è chiuso.</span></div>
       <div class="arrow">→</div>
-      <div class="step"><b>Firebase</b><span>Lo stato di ogni sportello e noleggio è sincronizzato con l'app.</span></div>
+      <div class="step"><b>Firebase</b><span data-en="The status of every door and rental is synced with the app.">Lo stato di ogni sportello e noleggio è sincronizzato con l'app.</span></div>
     </div>
     <div class="shots three">
-      <figure><img class="photo" src="img/rr-prototipo.jpg" alt="Prototipo in legno della vending machine con due sportelli" loading="lazy"><figcaption>Prototipo in legno</figcaption></figure>
-      <figure><img class="photo" src="img/rr-interno.jpg" alt="Interno del prototipo con sensori a ultrasuoni ed elettronica" loading="lazy"><figcaption>Sensori ed elettronica</figcaption></figure>
-      <figure><img class="photo" src="img/rr-led.jpg" alt="Anello LED NeoPixel acceso durante i test" loading="lazy"><figcaption>Feedback LED in test</figcaption></figure>
+      <figure><img class="photo" src="img/rr-prototipo.jpg" alt="Prototipo in legno della vending machine con due sportelli" data-en-alt="Wooden prototype of the vending machine with two doors" loading="lazy"><figcaption data-en="Wooden prototype">Prototipo in legno</figcaption></figure>
+      <figure><img class="photo" src="img/rr-interno.jpg" alt="Interno del prototipo con sensori a ultrasuoni ed elettronica" data-en-alt="Inside the prototype, with ultrasonic sensors and electronics" loading="lazy"><figcaption data-en="Sensors and electronics">Sensori ed elettronica</figcaption></figure>
+      <figure><img class="photo" src="img/rr-led.jpg" alt="Anello LED NeoPixel acceso durante i test" data-en-alt="NeoPixel LED ring lit up during testing" loading="lazy"><figcaption data-en="LED feedback during testing">Feedback LED in test</figcaption></figure>
     </div>
     <div class="shots three phones">
-      <figure><img src="img/rr-mappa.jpg" alt="App: mappa delle stazioni a Torino" loading="lazy"><figcaption>Mappa stazioni</figcaption></figure>
-      <figure><img src="img/rr-catalogo.jpg" alt="App: catalogo dei powerbank con tariffe" loading="lazy"><figcaption>Catalogo</figcaption></figure>
-      <figure><img src="img/rr-sportello.jpg" alt="App: slot trovato, apri sportello" loading="lazy"><figcaption>Apertura sportello</figcaption></figure>
+      <figure><img src="img/rr-mappa.jpg" alt="App: mappa delle stazioni a Torino" data-en-alt="App: map of the stations in Turin" loading="lazy"><figcaption data-en="Station map">Mappa stazioni</figcaption></figure>
+      <figure><img src="img/rr-catalogo.jpg" alt="App: catalogo dei powerbank con tariffe" data-en-alt="App: power bank catalog with prices" loading="lazy"><figcaption data-en="Catalog">Catalogo</figcaption></figure>
+      <figure><img src="img/rr-sportello.jpg" alt="App: slot trovato, apri sportello" data-en-alt="App: slot found, open the door" loading="lazy"><figcaption data-en="Opening the door">Apertura sportello</figcaption></figure>
     </div>
     <div class="cols">
       <div class="body">
-        <p>Il prototipo fisico l'ha costruito una mia collega; insieme abbiamo deciso quali componenti usare e come farli funzionare. Io mi sono occupato dell'elettronica su ESP32: non conoscendo il C, ho generato il codice con l'AI, poi l'ho testato sul prototipo, corretto e modificato in base al comportamento reale, fino all'integrazione con l'app tramite Firebase.</p>
-        <p>Il prototipo ha posto problemi reali, risolti via software: antenne RFID troppo deboli (guadagno forzato al massimo nei registri del sensore), letture rumorose degli ultrasuoni (filtro che ignora i valori di errore), falsi input del microfono (controllo sulla lunghezza del codice) e servomotori montati a specchio (parametri di apertura per ogni sportello).</p>
+        <p data-en="A teammate built the physical prototype; together we decided which components to use and how to make them work. I handled the electronics on ESP32: since I didn't know C, I generated the code with AI, then tested it on the prototype, fixed it and adapted it to how it actually behaved, up to the integration with the app through Firebase.">Il prototipo fisico l'ha costruito una mia collega; insieme abbiamo deciso quali componenti usare e come farli funzionare. Io mi sono occupato dell'elettronica su ESP32: non conoscendo il C, ho generato il codice con l'AI, poi l'ho testato sul prototipo, corretto e modificato in base al comportamento reale, fino all'integrazione con l'app tramite Firebase.</p>
+        <p data-en="The prototype raised real problems, all solved in software: RFID antennas too weak (gain forced to maximum in the sensor's registers), noisy ultrasonic readings (a filter that ignores error values), false microphone inputs (a check on the code length) and servo motors mounted as mirror images (opening parameters for each door).">Il prototipo ha posto problemi reali, risolti via software: antenne RFID troppo deboli (guadagno forzato al massimo nei registri del sensore), letture rumorose degli ultrasuoni (filtro che ignora i valori di errore), falsi input del microfono (controllo sulla lunghezza del codice) e servomotori montati a specchio (parametri di apertura per ogni sportello).</p>
       </div>
       <dl class="meta">
-        <dt>Contesto</dt><dd>Corso di Digital Interaction Design, Politecnico di Torino</dd>
-        <dt>Team</dt><dd>4 persone</dd>
-        <dt>Ruolo</dt><dd>Scelta dei componenti, elettronica e codice ESP32 (con AI), test</dd>
-        <dt>Strumenti</dt><dd class="chips"><span class="chip">ESP32</span><span class="chip">Arduino</span><span class="chip">Sensori RFID e ultrasuoni</span><span class="chip">Firebase</span></dd>
+        <dt data-en="Context">Contesto</dt><dd data-en="Digital Interaction Design course, Politecnico di Torino">Corso di Digital Interaction Design, Politecnico di Torino</dd>
+        <dt>Team</dt><dd data-en="4 people">4 persone</dd>
+        <dt data-en="Role">Ruolo</dt><dd data-en="Component selection, ESP32 electronics and code (with AI), testing">Scelta dei componenti, elettronica e codice ESP32 (con AI), test</dd>
+        <dt data-en="Tools">Strumenti</dt><dd class="chips"><span class="chip">ESP32</span><span class="chip">Arduino</span><span class="chip" data-en="RFID and ultrasonic sensors">Sensori RFID e ultrasuoni</span><span class="chip">Firebase</span></dd>
       </dl>
     </div>
   </div>
@@ -302,26 +316,26 @@ footer small{display:block;margin-top:40px;color:#5d6380;font-size:12px}
     <header>
       <div class="tag">05 · User experience design</div>
       <h2>Easy Reading</h2>
-      <p class="sub">Una web app per riavvicinare alla lettura gli adulti tra 25 e 55 anni, la fascia che legge meno.</p>
+      <p class="sub" data-en="A web app to bring adults aged 25 to 55, the group that reads the least, back to reading.">Una web app per riavvicinare alla lettura gli adulti tra 25 e 55 anni, la fascia che legge meno.</p>
     </header>
     <div class="shots">
-      <figure><img src="img/er-carta.jpg" alt="Prototipo di carta della schermata profilo" loading="lazy"><figcaption>Prototipo di carta</figcaption></figure>
-      <figure><img src="img/er-home.jpg" alt="Home dell'app con libri in lettura e libri degli amici" loading="lazy"><figcaption>Home</figcaption></figure>
-      <figure><img src="img/er-quiz.jpg" alt="Schermata iniziale del quiz Super Consigli" loading="lazy"><figcaption>Quiz Super Consigli</figcaption></figure>
-      <figure><img src="img/er-libro.jpg" alt="Pagina di un libro con stato di lettura" loading="lazy"><figcaption>Pagina libro</figcaption></figure>
+      <figure><img src="img/er-carta.jpg" alt="Prototipo di carta della schermata profilo" data-en-alt="Paper prototype of the profile screen" loading="lazy"><figcaption data-en="Paper prototype">Prototipo di carta</figcaption></figure>
+      <figure><img src="img/er-home.jpg" alt="Home dell'app con libri in lettura e libri degli amici" data-en-alt="App home with books being read and friends' books" loading="lazy"><figcaption>Home</figcaption></figure>
+      <figure><img src="img/er-quiz.jpg" alt="Schermata iniziale del quiz Super Consigli" data-en-alt="Start screen of the Super Consigli quiz" loading="lazy"><figcaption data-en="“Super Consigli” quiz">Quiz Super Consigli</figcaption></figure>
+      <figure><img src="img/er-libro.jpg" alt="Pagina di un libro con stato di lettura" data-en-alt="Book page with reading status" loading="lazy"><figcaption data-en="Book page">Pagina libro</figcaption></figure>
     </div>
     <div class="cols">
       <div class="body">
-        <p><strong>Ricerca.</strong> Dati ISTAT, analisi di app e club del libro esistenti e cinque interviste hanno fatto emergere tre bisogni: sentirsi motivati, sfruttare il poco tempo libero, spendere poco.</p>
-        <p><strong>Soluzione.</strong> Liste di libri condivisibili con gli amici, un quiz che consiglia cosa leggere e lo scambio di libri usati.</p>
-        <p><strong>Processo.</strong> Storyboard, prototipi di carta, valutazione euristica, prototipo Figma e infine un'app funzionante, testata con utenti: tutti hanno completato i task e tutti hanno detto che l'app li invoglierebbe a leggere.</p>
-        <p><strong>Il mio contributo.</strong> Ho realizzato i prototipi di carta e il database dell'app su Firebase, e ho partecipato con il team alle altre fasi.</p>
+        <p data-en="<strong>Research.</strong> ISTAT data, an analysis of existing apps and book clubs, and five interviews revealed three needs: feeling motivated, making the most of limited free time, and spending little."><strong>Ricerca.</strong> Dati ISTAT, analisi di app e club del libro esistenti e cinque interviste hanno fatto emergere tre bisogni: sentirsi motivati, sfruttare il poco tempo libero, spendere poco.</p>
+        <p data-en="<strong>Solution.</strong> Book lists you can share with friends, a quiz that suggests what to read, and a used-book exchange."><strong>Soluzione.</strong> Liste di libri condivisibili con gli amici, un quiz che consiglia cosa leggere e lo scambio di libri usati.</p>
+        <p data-en="<strong>Process.</strong> Storyboards, paper prototypes, heuristic evaluation, a Figma prototype and finally a working app tested with users: all of them completed the tasks, and all of them said the app would make them want to read more."><strong>Processo.</strong> Storyboard, prototipi di carta, valutazione euristica, prototipo Figma e infine un'app funzionante, testata con utenti: tutti hanno completato i task e tutti hanno detto che l'app li invoglierebbe a leggere.</p>
+        <p data-en="<strong>My contribution.</strong> I made the paper prototypes and the app's Firebase database, and took part in the other stages with the team."><strong>Il mio contributo.</strong> Ho realizzato i prototipi di carta e il database dell'app su Firebase, e ho partecipato con il team alle altre fasi.</p>
       </div>
       <dl class="meta">
-        <dt>Contesto</dt><dd>Corso di User Experience Design, Politecnico di Torino</dd>
-        <dt>Team</dt><dd>4 persone</dd>
-        <dt>Ruolo</dt><dd>Prototipi di carta, database, ricerca e test con il team</dd>
-        <dt>Strumenti</dt><dd class="chips"><span class="chip">Prototipi di carta</span><span class="chip">Firebase Realtime Database</span></dd>
+        <dt data-en="Context">Contesto</dt><dd data-en="User Experience Design course, Politecnico di Torino">Corso di User Experience Design, Politecnico di Torino</dd>
+        <dt>Team</dt><dd data-en="4 people">4 persone</dd>
+        <dt data-en="Role">Ruolo</dt><dd data-en="Paper prototypes, database, research and testing with the team">Prototipi di carta, database, ricerca e test con il team</dd>
+        <dt data-en="Tools">Strumenti</dt><dd class="chips"><span class="chip" data-en="Paper prototypes">Prototipi di carta</span><span class="chip">Firebase Realtime Database</span></dd>
       </dl>
     </div>
   </div>
@@ -333,25 +347,25 @@ footer small{display:block;margin-top:40px;color:#5d6380;font-size:12px}
     <header>
       <div class="tag">06 · Game design and gamification</div>
       <h2>Core Protocol</h2>
-      <p class="sub">Un platform 2D in pixel art: il piccolo robot Echo visita otto pianeti per scoprire perché i robot esploratori hanno smesso di comunicare.</p>
+      <p class="sub" data-en="A pixel-art 2D platformer: the little robot Echo visits eight planets to find out why the explorer robots stopped communicating.">Un platform 2D in pixel art: il piccolo robot Echo visita otto pianeti per scoprire perché i robot esploratori hanno smesso di comunicare.</p>
     </header>
-    <div class="media" style="margin-bottom:14px"><a class="yt" href="https://youtu.be/Ypo7eiqfj88" target="_blank" rel="noopener" data-id="Ypo7eiqfj88" aria-label="Guarda il trailer di Core Protocol"><span class="play"></span><span class="cap">Trailer di lancio</span></a></div>
+    <div class="media" style="margin-bottom:14px"><a class="yt" href="https://youtu.be/Ypo7eiqfj88" target="_blank" rel="noopener" data-id="Ypo7eiqfj88" aria-label="Guarda il trailer di Core Protocol" data-en-aria-label="Watch the Core Protocol trailer"><span class="play"></span><span class="cap" data-en="Launch trailer">Trailer di lancio</span></a></div>
     <div class="planets">
-      <div class="planet"><i style="background:radial-gradient(circle at 30% 30%,#9be7ff,#2a6f97)"></i><b>Cryonos</b><span>Ghiaccio e gravità bassa. Potere: dash.</span></div>
-      <div class="planet"><i style="background:radial-gradient(circle at 30% 30%,#d9d9d9,#555)"></i><b>Ferrion</b><span>Metallo e gravità forte. Potere: stivali magnetici.</span></div>
-      <div class="planet"><i style="background:radial-gradient(circle at 30% 30%,#ffb86b,#a23e48)"></i><b>7 robot da salvare</b><span>Ognuno con un'abilità o un indizio sul mistero.</span></div>
-      <div class="planet"><i style="background:radial-gradient(circle at 30% 30%,#c4a7ff,#3b2a6f)"></i><b>3 finali</b><span>Decisi dal tempo e dai microchip raccolti.</span></div>
+      <div class="planet"><i style="background:radial-gradient(circle at 30% 30%,#9be7ff,#2a6f97)"></i><b>Cryonos</b><span data-en="Ice and low gravity. Power: dash.">Ghiaccio e gravità bassa. Potere: dash.</span></div>
+      <div class="planet"><i style="background:radial-gradient(circle at 30% 30%,#d9d9d9,#555)"></i><b>Ferrion</b><span data-en="Metal and strong gravity. Power: magnetic boots.">Metallo e gravità forte. Potere: stivali magnetici.</span></div>
+      <div class="planet"><i style="background:radial-gradient(circle at 30% 30%,#ffb86b,#a23e48)"></i><b data-en="7 robots to rescue">7 robot da salvare</b><span data-en="Each with an ability or a clue to the mystery.">Ognuno con un'abilità o un indizio sul mistero.</span></div>
+      <div class="planet"><i style="background:radial-gradient(circle at 30% 30%,#c4a7ff,#3b2a6f)"></i><b data-en="3 endings">3 finali</b><span data-en="Decided by time and by the microchips collected.">Decisi dal tempo e dai microchip raccolti.</span></div>
     </div>
     <div class="cols">
       <div class="body">
-        <p>Ogni pianeta cambia le regole del movimento e ogni robot salvato dà a Echo una nuova abilità. Microchip nascosti nei livelli determinano quale dei tre finali si ottiene.</p>
-        <p>Il pitch copre storia, personaggi, meccaniche, target, budget (297.000 €), break-even e un piano di marketing che parte da Torino per arrivare a fiere come London Games Festival e Nordic Game.</p>
+        <p data-en="Each planet changes the movement rules, and each rescued robot gives Echo a new ability. Microchips hidden in the levels decide which of the three endings you get.">Ogni pianeta cambia le regole del movimento e ogni robot salvato dà a Echo una nuova abilità. Microchip nascosti nei livelli determinano quale dei tre finali si ottiene.</p>
+        <p data-en="The pitch covers story, characters, mechanics, target audience, budget (€297,000), break-even and a marketing plan that starts in Turin and reaches fairs such as London Games Festival and Nordic Game.">Il pitch copre storia, personaggi, meccaniche, target, budget (297.000 €), break-even e un piano di marketing che parte da Torino per arrivare a fiere come London Games Festival e Nordic Game.</p>
       </div>
       <dl class="meta">
-        <dt>Contesto</dt><dd>Corso di Game Design and Gamification, Politecnico di Torino</dd>
-        <dt>Team</dt><dd>6 persone</dd>
-        <dt>Ruolo</dt><dd>Video, parte del marketing, AI generativa</dd>
-        <dt>Riferimenti</dt><dd>Celeste, Haiku the Robot</dd>
+        <dt data-en="Context">Contesto</dt><dd data-en="Game Design and Gamification course, Politecnico di Torino">Corso di Game Design and Gamification, Politecnico di Torino</dd>
+        <dt>Team</dt><dd data-en="6 people">6 persone</dd>
+        <dt data-en="Role">Ruolo</dt><dd data-en="Video, part of the marketing, generative AI">Video, parte del marketing, AI generativa</dd>
+        <dt data-en="References">Riferimenti</dt><dd>Celeste, Haiku the Robot</dd>
       </dl>
     </div>
   </div>
@@ -361,27 +375,27 @@ footer small{display:block;margin-top:40px;color:#5d6380;font-size:12px}
 <section class="project" id="altri">
   <div class="wrap">
     <header>
-      <div class="tag">07 · Animazione e VFX</div>
-      <h2>Altri lavori</h2>
+      <div class="tag" data-en="07 · Animation and VFX">07 · Animazione e VFX</div>
+      <h2 data-en="Other work">Altri lavori</h2>
     </header>
     <div class="mini">
       <article>
-        <a class="yt" href="https://youtu.be/kaLtQ-7rJBo" target="_blank" rel="noopener" data-id="kaLtQ-7rJBo" aria-label="Guarda il video di Punikin"><span class="play"></span></a>
+        <a class="yt" href="https://youtu.be/kaLtQ-7rJBo" target="_blank" rel="noopener" data-id="kaLtQ-7rJBo" aria-label="Guarda il video di Punikin" data-en-aria-label="Watch the Punikin video"><span class="play"></span></a>
         <h3>Punikin</h3>
-        <p>Progetto di un corto d'animazione 3D di circa 8 minuti: una zucca di Halloween diventa la sentinella di speranza di un ragazzo che aspetta il ritorno del padre dalla guerra. Il video è la demo di 45 secondi realizzata per il pitch, per chiedere i finanziamenti, insieme a budget e piano di finanziamento.</p>
-        <p><strong>Ruolo:</strong> ambienti 3D, shader e look development per l'estetica acquerello, sound design e compositing. Blender, team di 5.</p>
+        <p data-en="Development of a 3D animated short of about 8 minutes: a Halloween pumpkin becomes a sentinel of hope for a boy waiting for his father to come back from the war. The video is the 45-second demo made for the pitch to raise funding, together with a budget and a funding plan.">Progetto di un corto d'animazione 3D di circa 8 minuti: una zucca di Halloween diventa la sentinella di speranza di un ragazzo che aspetta il ritorno del padre dalla guerra. Il video è la demo di 45 secondi realizzata per il pitch, per chiedere i finanziamenti, insieme a budget e piano di finanziamento.</p>
+        <p data-en="<strong>Role:</strong> 3D environments, shaders and look development for the watercolor look, sound design and compositing. Blender, team of 5."><strong>Ruolo:</strong> ambienti 3D, shader e look development per l'estetica acquerello, sound design e compositing. Blender, team di 5.</p>
       </article>
       <article>
-        <a class="yt" href="https://youtu.be/YAX7i4YIrzI" target="_blank" rel="noopener" data-id="YAX7i4YIrzI" aria-label="Guarda lo spot Alien Cola"><span class="play"></span></a>
+        <a class="yt" href="https://youtu.be/YAX7i4YIrzI" target="_blank" rel="noopener" data-id="YAX7i4YIrzI" aria-label="Guarda lo spot Alien Cola" data-en-aria-label="Watch the Alien Cola commercial"><span class="play"></span></a>
         <h3>Alien Cola</h3>
-        <p>Spot di una bibita in live action con VFX: Marco apre il frigo e trova una grotta fiorita, da cui un piccolo alieno dispettoso spunta e gli ruba la lattina.</p>
-        <p><strong>Ruolo:</strong> ideazione e riprese con il team, poi effetti luminosi e color correction. Nuke, Tripo, Blender.</p>
+        <p data-en="A live-action soft drink commercial with VFX: Marco opens the fridge and finds a flowering cave, where a mischievous little alien pops out and steals his can.">Spot di una bibita in live action con VFX: Marco apre il frigo e trova una grotta fiorita, da cui un piccolo alieno dispettoso spunta e gli ruba la lattina.</p>
+        <p data-en="<strong>Role:</strong> concept and filming with the team, then light effects and color correction. Nuke, Tripo, Blender."><strong>Ruolo:</strong> ideazione e riprese con il team, poi effetti luminosi e color correction. Nuke, Tripo, Blender.</p>
       </article>
       <article>
-        <a class="yt" href="https://youtu.be/bWCyehSkh0c" target="_blank" rel="noopener" data-id="bWCyehSkh0c" aria-label="Guarda il remake di Sweeter Together"><span class="play"></span></a>
+        <a class="yt" href="https://youtu.be/bWCyehSkh0c" target="_blank" rel="noopener" data-id="bWCyehSkh0c" aria-label="Guarda il remake di Sweeter Together" data-en-aria-label="Watch the Sweeter Together remake"><span class="play"></span></a>
         <h3>Sweeter Together, remake</h3>
-        <p>Riproduzione in computer animation dello spot McVitie's "Sweeter Together". Progetto didattico non commerciale.</p>
-        <p><strong>Ruolo:</strong> animazione di 2-3 inquadrature dello spot. Blender.</p>
+        <p data-en="A computer-animated remake of the McVitie's “Sweeter Together” commercial. Non-commercial educational project.">Riproduzione in computer animation dello spot McVitie's "Sweeter Together". Progetto didattico non commerciale.</p>
+        <p data-en="<strong>Role:</strong> animation of 2–3 shots of the commercial. Blender."><strong>Ruolo:</strong> animazione di 2-3 inquadrature dello spot. Blender.</p>
       </article>
     </div>
   </div>
@@ -389,8 +403,8 @@ footer small{display:block;margin-top:40px;color:#5d6380;font-size:12px}
 
 <footer id="contatti">
   <div class="wrap">
-    <h2>Lavoriamo insieme</h2>
-    <p>Cerco opportunità come XR developer, technical artist, UX/interaction designer o in ruoli vicini tra sviluppo interattivo, 3D e contenuti video. Base a Rivoli (TO).</p>
+    <h2 data-en="Let's work together">Lavoriamo insieme</h2>
+    <p data-en="I'm looking for opportunities as an XR developer, technical artist or UX/interaction designer, or in related roles across interactive development, 3D and video content. Based in Rivoli (Turin), Italy.">Cerco opportunità come XR developer, technical artist, UX/interaction designer o in ruoli vicini tra sviluppo interattivo, 3D e contenuti video. Base a Rivoli (TO).</p>
     <div class="btns" style="justify-content:center">
       <a class="btn primary" href="mailto:malandrinogabriel02@gmail.com">malandrinogabriel02@gmail.com</a>
       <a class="btn" href="https://www.linkedin.com/in/gabriel-malandrino" target="_blank" rel="noopener">LinkedIn</a>
@@ -400,6 +414,40 @@ footer small{display:block;margin-top:40px;color:#5d6380;font-size:12px}
 </footer>
 
 <script>
+// Lingua: italiano di default; inglese con ?lang=en o col selettore (la scelta resta salvata).
+// Ogni testo tradotto ha l'inglese nell'attributo data-en (e data-en-alt / data-en-aria-label).
+{
+  const META = {
+    it: {title: document.title, desc: document.querySelector('meta[name=description]').content},
+    en: {title: 'Gabriel Malandrino · Portfolio', desc: 'Portfolio of Gabriel Malandrino: XR development, technical art in Unreal Engine, interaction design and 3D animation.'}
+  };
+  const ATTRS = ['alt', 'aria-label'];
+  function setLang(lang, save) {
+    document.querySelectorAll('[data-en]').forEach(el => {
+      if (el.dataset.it === undefined) el.dataset.it = el.innerHTML;
+      el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.it;
+    });
+    ATTRS.forEach(a => document.querySelectorAll('[data-en-' + a + ']').forEach(el => {
+      const keep = 'data-it-' + a;
+      if (!el.hasAttribute(keep)) el.setAttribute(keep, el.getAttribute(a));
+      el.setAttribute(a, el.getAttribute(lang === 'en' ? 'data-en-' + a : keep));
+    }));
+    document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    document.querySelector('meta[name=description]').content = META[lang].desc;
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    if (save) {
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+      const u = new URL(location.href);
+      if (lang === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
+      history.replaceState(null, '', u);
+    }
+  }
+  let start = new URLSearchParams(location.search).get('lang');
+  if (start !== 'en' && start !== 'it') { try { start = localStorage.getItem('lang'); } catch (e) {} }
+  if (start === 'en') setLang('en', false);
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+}
 {
   const inline = /github\.io$/.test(location.hostname);
   document.querySelectorAll('.yt').forEach(el => {
